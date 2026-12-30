@@ -1,14 +1,12 @@
 name: Daily lists
 
-# The schedule is the only way to start this. The later two runs stop after
-# checking whether today's list has already been published.
+# The schedule is the only way to start this, every eight hours. The first run of
+# a day makes the lists. The other two stop after checking that they are there.
 on:
   schedule:
-    - cron: '17 3 * * *'
-    - cron: '17 8 * * *'
-    - cron: '17 13 * * *'
-    - cron: '0 23 30 12 *'
-    - cron: '10 23 30 12 *'
+    - cron: '5 23 * * *'
+    - cron: '5 7 * * *'
+    - cron: '5 15 * * *'
 
 permissions: {}
 
