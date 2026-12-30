@@ -4,10 +4,11 @@ name: Daily lists
 # a day makes the lists. The other two stop after checking that they are there.
 on:
   schedule:
-    - cron: '0 3 * * *'
-    - cron: '0 11 * * *'
-    - cron: '0 19 * * *'
-    - cron: '1 23 30 12 *'
+    - cron: '11 3 * * *'
+    - cron: '11 11 * * *'
+    - cron: '11 19 * * *'
+    - cron: '18 23 30 12 *'
+    - cron: '38 23 30 12 *'
 
 permissions: {}
 
