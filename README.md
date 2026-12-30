@@ -154,7 +154,7 @@ git add *.tsv.gz *-evidence.tsv && git commit -m 'The last edition of every list
 
 ## The daily job
 
-`.github/workflows/daily.yml` starts every eight hours (07:05, 15:05 and 23:05 UTC), because GitHub can delay or drop a start. Later runs stop after checking whether the newest release has already been published. It goes through the lists one after the other, with the steps in `list.yml`. If one fails, the others still go on, and the run counts as failed. For each list, the first job fetches, builds, counts again and compares, and may not change anything. The second one runs `publish.sh`: it compares again with what is published by then, checks that the day is still current, and replaces the commit of the branch `lists`. If somebody else published in between, it starts over.
+`.github/workflows/daily.yml` starts every eight hours (03:00, 11:00 and 19:00 UTC), because GitHub can delay or drop a start. Later runs stop after checking whether the newest release has already been published. It goes through the lists one after the other, with the steps in `list.yml`. If one fails, the others still go on, and the run counts as failed. For each list, the first job fetches, builds, counts again and compares, and may not change anything. The second one runs `publish.sh`: it compares again with what is published by then, checks that the day is still current, and replaces the commit of the branch `lists`. If somebody else published in between, it starts over.
 
 ### When a run fails although the list was published
 
