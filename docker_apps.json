@@ -1,0 +1,529 @@
+[
+  {
+    "name": "langflow",
+    "display_name": "Langflow",
+    "makers": ["langflow-ai/langflow"],
+    "maker_packages": ["", "langflow", "logspace-ai/langflow"],
+    "line_parts": 1,
+    "scheme": "pep440",
+    "repos": [{"registry": "hub", "repo": "langflowai/langflow", "tag_re": "^v?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:alpine|debian|slim|minimal|base))?(?:-(?:amd64|arm64))?$"}],
+    "osv": [{"ecosystem": "PyPI", "name": "langflow"}],
+    "nvd_cpe": "cpe:2.3:a:langflow:langflow"
+  },
+  {
+    "name": "litellm",
+    "display_name": "LiteLLM",
+    "makers": ["BerriAI/litellm"],
+    "maker_packages": ["litellm"],
+    "line_parts": 2,
+    "scheme": "pep440",
+    "repos": [{"registry": "ghcr", "repo": "berriai/litellm", "tag_re": "^(?:main-v|v)?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-stable)?$"}],
+    "osv": [{"ecosystem": "PyPI", "name": "litellm"}],
+    "nvd_cpe": "cpe:2.3:a:litellm:litellm"
+  },
+  {
+    "name": "n8n",
+    "display_name": "n8n",
+    "makers": ["n8n-io/n8n"],
+    "maker_packages": ["docker.io/n8nio/n8n", "n8n", "n8nio/n8n"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "n8nio/n8n", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:debian|alpine))?(?:-(?:amd64|arm64))?$"}],
+    "osv": [{"ecosystem": "npm", "name": "n8n"}],
+    "nvd_cpe": "cpe:2.3:a:n8n:n8n",
+    "nvd_editions": ["community"],
+    "nvd_other_editions": ["enterprise"],
+    "nvd_target_sw": ["node.js"]
+  },
+  {
+    "name": "grafana",
+    "display_name": "Grafana",
+    "makers": ["grafana/grafana"],
+    "maker_packages": ["", "/dashboard/snapshot, grafana/public/app/angular/angularapp.ts", "accesscontrol", "apis", "datasource and plugin proxy", "filename parsing", "fine-grained access control", "forward oauth identity / oauth passthrough", "github.com/grafana/grafana", "github.com/grafana/grafana/pkg/web", "grafana snapshot service", "path parser & escaping", "request security", "saml", "tbd"],
+    "line_parts": 1,
+    "scheme": "semver",
+    "repos": [
+      {"registry": "hub", "repo": "grafana/grafana", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:distroless-slim|distroless|ubuntu|alpine))?$"},
+      {"registry": "hub", "repo": "grafana/grafana-oss", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:distroless-slim|distroless|ubuntu|alpine))?$"}
+    ],
+    "osv": [{"ecosystem": "Go", "name": "github.com/grafana/grafana"}],
+    "nvd_cpe": "cpe:2.3:a:grafana:grafana",
+    "nvd_editions": ["-"],
+    "nvd_other_editions": ["enterprise"]
+  },
+  {
+    "name": "gitea",
+    "display_name": "Gitea",
+    "makers": ["go-gitea/gitea"],
+    "maker_packages": ["", "code.gitea.io/gitea", "gitea", "gitea.dev", "gitea/gitea", "github.com/go-gitea/gitea", "go-gitea/gitea", "ssh"],
+    "maker_other": ["gitea.com/gitea/runner"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "gitea/gitea", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:rootless|linux-rootless|linux-(?:amd64|arm64)(?:-rootless)?))?$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "code.gitea.io/gitea"},
+      {"ecosystem": "Go", "name": "github.com/go-gitea/gitea"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:gitea:gitea",
+    "nvd_other_target_sw": ["jenkins"]
+  },
+  {
+    "name": "gogs",
+    "display_name": "Gogs",
+    "makers": ["gogs/gogs"],
+    "maker_packages": ["gogs", "gogs.io/gogs"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "gogs/gogs", "tag_re": "^v?([0-9]+\\.[0-9]+\\.[0-9]+)$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "gogs.io/gogs"},
+      {"ecosystem": "Go", "name": "github.com/gogs/gogs"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:gogs:gogs"
+  },
+  {
+    "name": "mlflow",
+    "display_name": "MLflow",
+    "makers": ["mlflow/mlflow"],
+    "maker_packages": ["mlflow"],
+    "line_parts": 2,
+    "scheme": "pep440",
+    "repos": [{"registry": "ghcr", "repo": "mlflow/mlflow", "tag_re": "^v([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:full))?$"}],
+    "osv": [{"ecosystem": "PyPI", "name": "mlflow"}],
+    "nvd_cpe": "cpe:2.3:a:lfprojects:mlflow"
+  },
+  {
+    "name": "ray",
+    "display_name": "Ray",
+    "makers": ["ray-project/ray"],
+    "maker_packages": ["ray"],
+    "line_parts": 2,
+    "scheme": "pep440",
+    "repos": [{"registry": "hub", "repo": "rayproject/ray", "github_releases": "ray-project/ray", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-py[0-9]+)?(?:-(?:cpu|gpu|aarch64|cu[0-9]+))?$"}],
+    "osv": [{"ecosystem": "PyPI", "name": "ray"}],
+    "nvd_cpe": "cpe:2.3:a:anyscale:ray",
+    "nvd_extra_cpes": ["cpe:2.3:a:ray_project:ray"]
+  },
+  {
+    "name": "gpustack",
+    "display_name": "GPUStack",
+    "makers": ["gpustack/gpustack"],
+    "maker_packages": ["gpustack"],
+    "line_parts": 2,
+    "scheme": "pep440",
+    "repos": [{"registry": "hub", "repo": "gpustack/gpustack", "tag_re": "^v?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:cpu|cuda[0-9.]+|rocm[0-9.]+|cann[0-9.]+|npu))?$"}],
+    "osv": [{"ecosystem": "PyPI", "name": "gpustack"}],
+    "nvd_cpe": "cpe:2.3:a:gpustack:gpustack"
+  },
+  {
+    "name": "open-webui",
+    "display_name": "Open WebUI",
+    "makers": ["open-webui/open-webui"],
+    "maker_packages": ["", "open-webu", "open-webui", "openwebui/open-webui"],
+    "line_parts": 2,
+    "scheme": "pep440",
+    "repos": [{"registry": "ghcr", "repo": "open-webui/open-webui", "tag_re": "^v?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:cuda[0-9]*|ollama|slim))?$"}],
+    "osv": [{"ecosystem": "PyPI", "name": "open-webui"}],
+    "nvd_cpe": "cpe:2.3:a:openwebui:open_webui"
+  },
+  {
+    "name": "drupal",
+    "display_name": "Drupal",
+    "line_parts": 1,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "library/drupal", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-php[0-9.]+)?(?:-(?:apache|fpm))?(?:-(?:alpine|alpine[0-9.]+|bookworm|bullseye|trixie))?$"}],
+    "osv": [
+      {"ecosystem": "Packagist", "name": "drupal/core"},
+      {"ecosystem": "Packagist", "name": "drupal/drupal"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:drupal:drupal",
+    "nvd_extra_cpes": ["cpe:2.3:a:drupal:drupal_docker_images"]
+  },
+  {
+    "name": "roundcube",
+    "display_name": "Roundcube",
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "roundcube/roundcubemail", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:apache|fpm|fpm-alpine))?(?:-(?:nonroot))?$"}],
+    "osv": [{"ecosystem": "Packagist", "name": "roundcube/roundcubemail"}],
+    "nvd_cpe": "cpe:2.3:a:roundcube:webmail",
+    "nvd_extra_cpes": ["cpe:2.3:a:roundcube:roundcube", "cpe:2.3:a:roundcube:roundcube_webmail"]
+  },
+  {
+    "name": "adminer",
+    "display_name": "Adminer",
+    "makers": ["vrana/adminer"],
+    "maker_packages": ["all", "bundle with all drivers", "vrana/adminer"],
+    "line_parts": 2,
+    "scheme": "numeric",
+    "repos": [{"registry": "hub", "repo": "library/adminer", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?)(?:-(?:standalone|fastcgi))?$"}],
+    "osv": [{"ecosystem": "Packagist", "name": "vrana/adminer"}],
+    "nvd_cpe": "cpe:2.3:a:adminer:adminer",
+    "nvd_extra_cpes": ["cpe:2.3:a:docker:adminer"]
+  },
+  {
+    "name": "tomcat",
+    "display_name": "Apache Tomcat",
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "library/tomcat", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:jdk|jre)[0-9]+)?(?:-(?:temurin|corretto|openjdk|openjdk-slim))?(?:-(?:resolute|noble|jammy|focal|bookworm|bullseye|al2|al2023))?$"}],
+    "osv": [
+      {"ecosystem": "Maven", "name": "org.apache.tomcat:tomcat"},
+      {"ecosystem": "Maven", "name": "org.apache.tomcat:tomcat-catalina"},
+      {"ecosystem": "Maven", "name": "org.apache.tomcat:tomcat-coyote"},
+      {"ecosystem": "Maven", "name": "org.apache.tomcat.embed:tomcat-embed-core"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:apache:tomcat"
+  },
+  {
+    "name": "activemq",
+    "display_name": "Apache ActiveMQ",
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "apache/activemq-classic", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)$"}],
+    "osv": [
+      {"ecosystem": "Maven", "name": "org.apache.activemq:apache-activemq"},
+      {"ecosystem": "Maven", "name": "org.apache.activemq:activemq-all"},
+      {"ecosystem": "Maven", "name": "org.apache.activemq:activemq-broker"},
+      {"ecosystem": "Maven", "name": "org.apache.activemq:activemq-client"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:apache:activemq",
+    "nvd_extra_cpes": ["cpe:2.3:a:apache:activemq_broker"]
+  },
+  {
+    "name": "argocd",
+    "display_name": "Argo CD",
+    "makers": ["argoproj/argo-cd"],
+    "maker_packages": ["", "argo cd", "argo-cd/server", "argocd", "github.com/argoproj/argo-cd", "github.com/argoproj/argo-cd ( go )", "github.com/argoproj/argo-cd/v2", "github.com/argoproj/argo-cd/v3"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "quay", "repo": "argoproj/argocd", "tag_re": "^v([0-9]+\\.[0-9]+\\.[0-9]+)$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "github.com/argoproj/argo-cd", "before": "2"},
+      {"ecosystem": "Go", "name": "github.com/argoproj/argo-cd/v2"},
+      {"ecosystem": "Go", "name": "github.com/argoproj/argo-cd/v3"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:argoproj:argo_cd",
+    "nvd_extra_cpes": ["cpe:2.3:a:linuxfoundation:argo-cd"]
+  },
+  {
+    "name": "jenkins",
+    "display_name": "Jenkins",
+    "line_parts": 2,
+    "separate_tracks": true,
+    "scheme": "numeric",
+    "repos": [{"registry": "hub", "repo": "jenkins/jenkins", "tag_re": "^([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)(?:-lts)?(?:-(?:jdk|jre)[0-9]+)?(?:-(?:(?:alpine|slim)(?:-jdk[0-9]+)?|rhel-ubi[0-9]+-jdk[0-9]+|centos[0-9]*))?$"}],
+    "osv": [{"ecosystem": "Maven", "name": "org.jenkins-ci.main:jenkins-core"}],
+    "nvd_cpe": "cpe:2.3:a:jenkins:jenkins",
+    "nvd_extra_cpes": ["cpe:2.3:a:cloudbees:jenkins"],
+    "nvd_editions": ["-", "lts"],
+    "nvd_other_editions": ["enterprise"],
+    "nvd_target_sw": ["jenkins"]
+  },
+  {
+    "name": "traefik",
+    "display_name": "Traefik",
+    "makers": ["traefik/traefik"],
+    "maker_packages": ["github.com/traefik/traefik", "github.com/traefik/traefik/v2", "github.com/traefik/traefik/v3"],
+    "maker_other": ["go", "golang.org/x/oauth2/jws", "the go programming language"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "library/traefik", "tag_re": "^v?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:alpine|bookworm|bullseye|windowsservercore-[0-9]+))?$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "github.com/containous/traefik", "before": "2"},
+      {"ecosystem": "Go", "name": "github.com/containous/traefik/v2"},
+      {"ecosystem": "Go", "name": "github.com/traefik/traefik", "before": "2"},
+      {"ecosystem": "Go", "name": "github.com/traefik/traefik/v2"},
+      {"ecosystem": "Go", "name": "github.com/traefik/traefik/v3"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:traefik:traefik",
+    "nvd_extra_cpes": ["cpe:2.3:a:containous:traefik"]
+  },
+  {
+    "name": "caddy",
+    "display_name": "Caddy",
+    "makers": ["caddyserver/caddy"],
+    "maker_packages": ["", "github.com/caddyserver/caddy", "github.com/caddyserver/caddy/v2", "github.com/caddyserver/caddy/v2/modules/caddyhttp", "github.com/caddyserver/caddy/v2/modules/caddyhttp/fileserver", "github.com/caddyserver/caddy/v2/modules/caddyhttp/reverseproxy", "github.com/caddyserver/caddy/v2/modules/caddyhttp/reverseproxy/fastcgi", "github.com/caddyserver/caddy/v2/modules/caddytls"],
+    "line_parts": 1,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "library/caddy", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-alpine)?$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "github.com/mholt/caddy", "before": "2"},
+      {"ecosystem": "Go", "name": "github.com/caddyserver/caddy", "before": "2"},
+      {"ecosystem": "Go", "name": "github.com/caddyserver/caddy/v2"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:caddyserver:caddy"
+  },
+  {
+    "name": "flowise",
+    "display_name": "Flowise",
+    "makers": ["FlowiseAI/Flowise"],
+    "maker_packages": ["", "flowise", "flowise-components"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "flowiseai/flowise", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)$"}],
+    "osv": [{"ecosystem": "npm", "name": "flowise"}],
+    "nvd_cpe": "cpe:2.3:a:flowiseai:flowise"
+  },
+  {
+    "name": "directus",
+    "display_name": "Directus",
+    "makers": ["directus/directus"],
+    "maker_packages": ["directus", "directus/directus"],
+    "maker_other": ["@directus/storage-driver-s3"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "directus/directus", "tag_re": "^v?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:apache|dhi))?$"}],
+    "osv": [{"ecosystem": "npm", "name": "directus"}],
+    "nvd_cpe": "cpe:2.3:a:monospace:directus",
+    "nvd_extra_cpes": ["cpe:2.3:a:rangerstudio:directus", "cpe:2.3:a:rangerstudio:directus_7"],
+    "nvd_target_sw": ["node.js"]
+  },
+  {
+    "name": "wordpress",
+    "display_name": "WordPress",
+    "makers": ["WordPress/wordpress-develop"],
+    "maker_packages": ["", "wordpress"],
+    "line_parts": 2,
+    "scheme": "numeric",
+    "repos": [{"registry": "hub", "repo": "library/wordpress", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-php[0-9.]+)?(?:-(?:apache|fpm))?(?:-(?:alpine|bookworm|bullseye))?$"}],
+    "nvd_cpe": "cpe:2.3:a:wordpress:wordpress"
+  },
+  {
+    "name": "nextcloud",
+    "display_name": "Nextcloud",
+    "makers": ["nextcloud/security-advisories"],
+    "maker_packages": ["nextcloud server", "server"],
+    "maker_other": ["android", "android files", "android talk client", "approval", "calendar", "collectives", "contacts", "deck", "desktop", "desktop client", "end-to-end encryption", "enterprise server", "files access control", "files automated tagging", "files confidential", "files ios", "files zip", "files_lock", "flow", "forms", "global site selector", "groupfolders", "guests", "ios", "mail", "nextcloud android client", "nextcloud circles", "nextcloud deck", "nextcloud desktop client", "nextcloud end-to-end encryption", "nextcloud ios client", "nextcloud mail", "nextcloud richdocuments", "nextcloud talk", "notes", "office (richdocuments)", "officeonline", "password policy", "photos", "richdocuments", "server (enterprise)", "suspicious login", "tables", "talk", "talk android", "team folders", "text", "twofactor webauthn", "user oidc", "user saml", "user_oidc", "whiteboard"],
+    "line_parts": 1,
+    "scheme": "numeric",
+    "repos": [{"registry": "hub", "repo": "library/nextcloud", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?)(?:-(?:apache|fpm|fpm-alpine))?$"}],
+    "nvd_cpe": "cpe:2.3:a:nextcloud:nextcloud_server",
+    "nvd_extra_cpes": ["cpe:2.3:a:nextcloud:nextcloud"],
+    "nvd_other_target_sw": ["android", "iphone_os"],
+    "nvd_editions": ["-"],
+    "nvd_other_editions": ["enterprise"]
+  },
+  {
+    "name": "metabase",
+    "maker_license_prefix": true,
+    "display_name": "Metabase",
+    "makers": ["metabase/metabase"],
+    "maker_packages": ["", "metabase", "metabase oss and enterprise", "metabase oss and metabase enterprise", "metabase/metabase-core", "oss and ee"],
+    "maker_other": ["metabase enterprise"],
+    "line_parts": 2,
+    "scheme": "numeric",
+    "alias_prefix": true,
+    "repos": [{"registry": "hub", "repo": "metabase/metabase", "tag_re": "^v(0\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?)$"}],
+    "nvd_cpe": "cpe:2.3:a:metabase:metabase",
+    "nvd_editions": ["-"],
+    "nvd_other_editions": ["enterprise"]
+  },
+  {
+    "name": "gitlab",
+    "display_name": "GitLab",
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "gitlab/gitlab-ce", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)-ce\\.[0-9]+$"}],
+    "nvd_cpe": "cpe:2.3:a:gitlab:gitlab",
+    "nvd_editions": ["community"],
+    "nvd_other_editions": ["enterprise"]
+  },
+  {
+    "name": "ghost",
+    "display_name": "Ghost",
+    "makers": ["TryGhost/Ghost"],
+    "maker_packages": ["ghost"],
+    "maker_other": ["@tryghost/portal"],
+    "line_parts": 1,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "library/ghost", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:alpine(?:[0-9]+\\.[0-9]+)?|debian|bookworm|bullseye))?$"}],
+    "osv": [{"ecosystem": "npm", "name": "ghost"}],
+    "nvd_cpe": "cpe:2.3:a:ghost:ghost",
+    "nvd_extra_cpes": ["cpe:2.3:a:docker:ghost_alpine_docker_image"],
+    "nvd_other_target_sw": ["wordpress"],
+    "nvd_target_sw": ["node.js"]
+  },
+  {
+    "name": "mongodb",
+    "display_name": "MongoDB",
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "library/mongo", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:noble|jammy|focal|bionic|xenial|windowsservercore-[0-9]+))?$"}],
+    "nvd_cpe": "cpe:2.3:a:mongodb:mongodb",
+    "nvd_editions": ["-"],
+    "nvd_other_editions": ["enterprise"]
+  },
+  {
+    "name": "plex",
+    "display_name": "Plex Media Server",
+    "line_parts": 2,
+    "scheme": "numeric",
+    "repos": [
+      {"registry": "hub", "repo": "plexinc/pms-docker", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9a-f]{7}(?:[0-9a-f]{2})?(?:-amd64|-arm64|-armhf)?$"},
+      {"registry": "hub", "repo": "linuxserver/plex", "tag_re": "^(?:(?:amd64|arm64v8|arm32v7)-)?(?:bionic-)?(?:version-)?([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9a-f]{7}(?:[0-9a-f]{2})?(?:-ls[0-9]+)?$"},
+      {"registry": "ghcr", "repo": "linuxserver/plex", "tag_re": "^(?:(?:amd64|arm64v8|arm32v7)-)?(?:bionic-)?(?:version-)?([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)-[0-9a-f]{7}(?:[0-9a-f]{2})?(?:-ls[0-9]+)?$"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:plex:media_server"
+  },
+  {
+    "name": "vaultwarden",
+    "display_name": "Vaultwarden",
+    "makers": ["dani-garcia/vaultwarden"],
+    "maker_packages": ["vaultwarden", "vaultwarden/server"],
+    "line_parts": 1,
+    "scheme": "semver",
+    "repos": [
+      {"registry": "hub", "repo": "vaultwarden/server", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-alpine)?(?:-(?:arm32v6))?$"},
+      {"registry": "ghcr", "repo": "dani-garcia/vaultwarden", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-alpine)?(?:-(?:arm32v6))?$"}
+    ],
+    "osv": [{"ecosystem": "crates.io", "name": "vaultwarden"}],
+    "nvd_cpe": "cpe:2.3:a:dani-garcia:vaultwarden"
+  },
+  {
+    "name": "portainer",
+    "display_name": "Portainer",
+    "makers": ["portainer/portainer"],
+    "maker_packages": ["github.com/portainer/portainer", "portainer/portainer-ce"],
+    "maker_other": ["portainer/portainer-ee"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [
+      {"registry": "hub", "repo": "portainer/portainer-ce", "tag_re": "^(?:linux-(?:amd64|arm64|arm|ppc64le|s390x)-)?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-linux-(?:amd64|arm64|arm|ppc64le|s390x))?(?:-alpine)?$"},
+      {"registry": "hub", "repo": "portainer/portainer", "tag_re": "^(?:linux-(?:amd64|arm64|arm|ppc64le|s390x)-)?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-alpine)?$"}
+    ],
+    "osv": [{"ecosystem": "Go", "name": "github.com/portainer/portainer"}],
+    "nvd_cpe": "cpe:2.3:a:portainer:portainer",
+    "nvd_editions": ["community"],
+    "nvd_other_editions": ["enterprise"]
+  },
+  {
+    "name": "homeassistant",
+    "display_name": "Home Assistant",
+    "makers": ["home-assistant/core"],
+    "maker_packages": ["", "home assistant", "home assistant core", "homeassistant"],
+    "maker_other": ["home assistant companion app", "home assistant companion for android", "home assistant companion for ios", "home assistant operating system", "home assistant supervisor", "home-assistant-js-websocket", "home-assistant/actions/helpers/version"],
+    "line_parts": 2,
+    "scheme": "pep440",
+    "repos": [
+      {"registry": "hub", "repo": "homeassistant/home-assistant", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)$"},
+      {"registry": "ghcr", "repo": "home-assistant/home-assistant", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)$"},
+      {"registry": "hub", "repo": "linuxserver/homeassistant", "tag_re": "^(?:(?:amd64|arm64v8|arm32v7)-)?(?:version-)?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-ls[0-9]+)?$"},
+      {"registry": "ghcr", "repo": "linuxserver/homeassistant", "tag_re": "^(?:(?:amd64|arm64v8|arm32v7)-)?(?:version-)?([0-9]+\\.[0-9]+\\.[0-9]+)(?:-ls[0-9]+)?$"}
+    ],
+    "osv": [{"ecosystem": "PyPI", "name": "homeassistant"}],
+    "nvd_cpe": "cpe:2.3:a:home-assistant:home-assistant"
+  },
+  {
+    "name": "jellyfin",
+    "display_name": "Jellyfin",
+    "makers": ["jellyfin/jellyfin", "jellyfin/jellyfin-web"],
+    "maker_packages": ["", "jellyfin", "jellyfin-web"],
+    "line_parts": 2,
+    "scheme": "numeric",
+    "repos": [
+      {"registry": "hub", "repo": "jellyfin/jellyfin", "tag_re": "^(10\\.[0-9]+\\.[0-9]+|(?:1[2-9]|[2-9][0-9])\\.[0-9]+(?:\\.[0-9]+)?)(?:-amd64|-arm64|-armhf)?(?:\\.[0-9]{8}-[0-9]{6})?$"},
+      {"registry": "ghcr", "repo": "jellyfin/jellyfin", "tag_re": "^(10\\.[0-9]+\\.[0-9]+|(?:1[2-9]|[2-9][0-9])\\.[0-9]+(?:\\.[0-9]+)?)(?:-amd64|-arm64|-armhf)?(?:\\.[0-9]{8}-[0-9]{6})?$"},
+      {"registry": "hub", "repo": "linuxserver/jellyfin", "tag_re": "^(?:(?:amd64|arm64v8|arm32v7)-)?(?:bionic-)?(?:version-)?(10\\.[0-9]+\\.[0-9]+|(?:1[2-9]|[2-9][0-9])\\.[0-9]+(?:\\.[0-9]+)?)(?:-[0-9]+)?(?:ubu[0-9]{4})?(?:-ls[0-9]+)?$"},
+      {"registry": "ghcr", "repo": "linuxserver/jellyfin", "tag_re": "^(?:(?:amd64|arm64v8|arm32v7)-)?(?:bionic-)?(?:version-)?(10\\.[0-9]+\\.[0-9]+|(?:1[2-9]|[2-9][0-9])\\.[0-9]+(?:\\.[0-9]+)?)(?:-[0-9]+)?(?:ubu[0-9]{4})?(?:-ls[0-9]+)?$"}
+    ],
+    "osv": [
+      {"ecosystem": "NuGet", "name": "Jellyfin.Controller"},
+      {"ecosystem": "NuGet", "name": "Jellyfin.Common"},
+      {"ecosystem": "npm", "name": "jellyfin-web"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:jellyfin:jellyfin"
+  },
+  {
+    "name": "ollama",
+    "display_name": "Ollama",
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "ollama/ollama", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-rocm)?$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "github.com/ollama/ollama"},
+      {"ecosystem": "Go", "name": "github.com/jmorganca/ollama"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:ollama:ollama"
+  },
+  {
+    "name": "authentik",
+    "display_name": "authentik",
+    "makers": ["goauthentik/authentik"],
+    "maker_packages": ["", "authentik"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "ghcr", "repo": "goauthentik/server", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?:distroless))?$"}],
+    "osv": [{"ecosystem": "Go", "name": "goauthentik.io"}],
+    "nvd_cpe": "cpe:2.3:a:goauthentik:authentik"
+  },
+  {
+    "name": "keycloak",
+    "display_name": "Keycloak",
+    "makers": ["keycloak/keycloak"],
+    "maker_packages": ["", "keycloak-services", "org.keycloak", "org.keycloak.authentication", "org.keycloak.broker.oidc", "org.keycloak.events.log", "org.keycloak.protocol.oidc", "org.keycloak.protocol.oidc.utils", "org.keycloak.protocol.saml", "org.keycloak.services", "org.keycloak.services.clientregistration", "org.keycloak.storage.ldap", "org.keycloak.storage.user", "org.keycloak.userprofile", "org.keycloak.validation", "org.keycloak/keycloak-ldap-federation", "org.keycloak/keycloak-quarkus-dist", "org.keycloak/keycloak-quarkus-server", "org.keycloak:keycloak-account-ui org.keycloak:keycloak-admin-ui", "org.keycloak:keycloak-core", "org.keycloak:keycloak-ldap-federation", "org.keycloak:keycloak-model-jpa", "org.keycloak:keycloak-model-storage-service", "org.keycloak:keycloak-quarkus-dist", "org.keycloak:keycloak-quarkus-server", "org.keycloak:keycloak-saml-core", "org.keycloak:keycloak-services"],
+    "maker_other": ["org.keycloak:keycloak-policy-enforcer"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [
+      {"registry": "quay", "repo": "keycloak/keycloak", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-[0-9]+)?(?:-(?:legacy))?$"},
+      {"registry": "hub", "repo": "keycloak/keycloak", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-[0-9]+)?(?:-(?:legacy))?$"}
+    ],
+    "osv": [
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-core"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-services"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-server-spi-private"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-model-jpa"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-model-infinispan"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-saml-core"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-parent"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-common"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-quarkus-server"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-quarkus-dist"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-model-storage-services"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-ldap-federation"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-rest-admin-ui-ext"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-server"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-admin-ui"},
+      {"ecosystem": "Maven", "name": "org.keycloak:keycloak-account-ui"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:redhat:keycloak",
+    "nvd_extra_cpes": ["cpe:2.3:a:keycloak:keycloak", "cpe:2.3:a:redhat:jboss_keycloak"]
+  },
+  {
+    "name": "uptime-kuma",
+    "display_name": "Uptime Kuma",
+    "makers": ["louislam/uptime-kuma"],
+    "maker_packages": ["", "louislam/uptime-kuma", "rootless docker image only", "uptime-kuma"],
+    "maker_other": ["louislam/dockge"],
+    "line_parts": 1,
+    "scheme": "semver",
+    "repos": [
+      {"registry": "hub", "repo": "louislam/uptime-kuma", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-alpine|-debian|(?:-slim)?(?:-rootless)?)$"},
+      {"registry": "ghcr", "repo": "louislam/uptime-kuma", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)(?:-alpine|-debian|(?:-slim)?(?:-rootless)?)$"}
+    ],
+    "osv": [{"ecosystem": "npm", "name": "uptime-kuma"}],
+    "nvd_cpe": "cpe:2.3:a:uptime.kuma:uptime_kuma",
+    "nvd_extra_cpes": ["cpe:2.3:a:uptime_kuma_project:uptime_kuma", "cpe:2.3:a:uptime-kuma_project:uptime-kuma"]
+  },
+  {
+    "name": "mattermost",
+    "display_name": "Mattermost",
+    "makers": ["mattermost"],
+    "maker_packages": ["mattermost server"],
+    "maker_other": ["mattermost boards", "mattermost desktop app", "mattermost mobile apps", "mattermost packages", "mattermost plugins"],
+    "line_parts": 2,
+    "scheme": "semver",
+    "repos": [{"registry": "hub", "repo": "mattermost/mattermost-team-edition", "tag_re": "^([0-9]+\\.[0-9]+\\.[0-9]+)$"}],
+    "osv": [
+      {"ecosystem": "Go", "name": "github.com/mattermost/mattermost-server"},
+      {"ecosystem": "Go", "name": "github.com/mattermost/mattermost-server/v5"},
+      {"ecosystem": "Go", "name": "github.com/mattermost/mattermost-server/v6"},
+      {"ecosystem": "Go", "name": "github.com/mattermost/mattermost/server/v8"},
+      {"ecosystem": "Go", "name": "github.com/mattermost/mattermost"}
+    ],
+    "nvd_cpe": "cpe:2.3:a:mattermost:mattermost_server",
+    "nvd_extra_cpes": ["cpe:2.3:a:mattermost:mattermost"],
+    "nvd_other_target_sw": ["android", "iphone_os"]
+  }
+]

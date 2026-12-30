@@ -1,0 +1,90 @@
+name: One list
+
+# Only daily.yml calls this, once for each list.
+on:
+  workflow_call:
+    inputs:
+      list:
+        type: string
+        required: true
+
+permissions: {}
+
+# What is said goes to the run's summary too. This shell stops if any part of a
+# line fails, not only the last one.
+defaults:
+  run:
+    shell: bash
+
+env:
+  LIST: ${{ inputs.list }}
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      new: ${{ steps.fetch.outputs.new }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: lists
+          path: published
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go build -o "$RUNNER_TEMP/risklist" .
+      - id: fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # the job's own, only against GitHub's limit for unknown callers
+        run: |
+          mkdir release
+          code=0
+          "$RUNNER_TEMP/risklist" fetch -list "$LIST" -last published -to release 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          if [ "$code" = 5 ]; then exit 0; fi # nothing new
+          if [ "$code" != 0 ]; then exit "$code"; fi
+          echo new=yes >> "$GITHUB_OUTPUT"
+      - if: steps.fetch.outputs.new == 'yes'
+        run: |
+          "$RUNNER_TEMP/risklist" build -list "$LIST" -last published -out edition release/*.zip 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -I recount.py release/*.zip edition published 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -r release
+      - if: steps.fetch.outputs.new == 'yes'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ inputs.list }}
+          path: edition
+          if-no-files-found: error
+          retention-days: 60 # the only copies of older editions
+
+  publish:
+    needs: make
+    if: needs.make.outputs.new == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.ref_name }} # as it is now, also when an old run is repeated
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ inputs.list }}
+          path: edition
+      # This compares again with what is published now, and asks again whether the
+      # day is still current. Both files of the list change at once or not at all.
+      - run: |
+          go build -o "$RUNNER_TEMP/risklist" .
+          ./publish.sh "$RUNNER_TEMP/risklist" "$LIST" edition 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,29 @@
+name: Daily lists
+
+# The schedule is the only way to start this. The later two runs stop after
+# checking whether today's list has already been published.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+    - cron: '17 8 * * *'
+    - cron: '17 13 * * *'
+
+permissions: {}
+
+concurrency: daily-lists
+
+# Each list is made and published for itself. If one is refused or its source is
+# away, the others go on, and the run still fails. One after the other, so that
+# none has to compare twice because of another one.
+jobs:
+  list:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        list: [risk, malware-npm, malware-pypi, docker-fingerprints, docker-vulns]
+    permissions:
+      contents: write # list.yml gives it only to its last job
+    uses: ./.github/workflows/list.yml
+    with:
+      list: ${{ matrix.list }}

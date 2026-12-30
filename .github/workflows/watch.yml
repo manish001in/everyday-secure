@@ -1,0 +1,32 @@
+name: Watch
+
+# Reads each published list the way everybody does, without signing in, and fails
+# if one is old, damaged or missing. It stops together with the daily job if GitHub
+# stops the schedules here. README.md names the check from outside for that.
+on:
+  schedule:
+    - cron: '41 17 * * *'
+
+permissions: {}
+
+jobs:
+  age:
+    strategy:
+      fail-fast: false
+      matrix:
+        list: [risk, malware-npm, malware-pypi, docker-fingerprints, docker-vulns]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: |
+          go build -o "$RUNNER_TEMP/risklist" .
+          "$RUNNER_TEMP/risklist" age -list ${{ matrix.list }} "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/lists/${{ matrix.list }}.tsv.gz"
